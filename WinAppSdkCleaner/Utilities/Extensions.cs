@@ -4,30 +4,25 @@ internal static class Extensions
 {
     public static DependencyObject? FindChild(this DependencyObject parent, Type type, string? name = null)
     {
-        int count = VisualTreeHelper.GetChildrenCount(parent);
+        Stack<DependencyObject> stack = new(16);
+        stack.Push(parent);
 
-        for (int index = 0; index < count; index++)
+        while (stack.Count > 0)
         {
-            DependencyObject child = VisualTreeHelper.GetChild(parent, index);
+            DependencyObject node = stack.Pop();
+            int count = VisualTreeHelper.GetChildrenCount(node);
 
-            if (child.GetType() == type)
+            for (int index = 0; index < count; index++)
             {
-                if (name is null)
+                DependencyObject child = VisualTreeHelper.GetChild(node, index);
+
+                if ((child.GetType() == type) &&
+                    ((name is null) || ((child is FrameworkElement fe) && string.Equals(fe.Name, name))))
                 {
                     return child;
                 }
 
-                if ((child is FrameworkElement fe) && string.Equals(fe.Name, name, StringComparison.Ordinal))
-                {
-                    return child;
-                }
-            }
-
-            DependencyObject? result = child.FindChild(type, name);
-
-            if (result is not null)
-            {
-                return result;
+                stack.Push(child);
             }
         }
 
