@@ -1580,5 +1580,20 @@
       "Minor": 7,
       "Build": 0
     }
+  },
+  {
+    "SemanticVersion": "2.7.1",
+    "VersionTag": "experimental 0",
+    "SdkId": 1,
+    "Release": {
+      "Major": 2,
+      "Minor": 7,
+      "Build": 1
+    },
+    "Singleton": {
+      "Major": 8002,
+      "Minor": 7,
+      "Build": 1
+    }
   }
 ]
