@@ -9,11 +9,6 @@ internal sealed partial class ConfirmDialog : ContentDialog
 
     public ConfirmDialog(string message) : this()
     {
-        DefaultButton = ContentDialogButton.Primary;
-
-        PrimaryButtonText = "Yes";
-        SecondaryButtonText = "Cancel";
-
         Loaded += (s, e) => ConfirmTextBlock.Text = message;
     }
 
